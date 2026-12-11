@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18251f">
+  <meta name="description" content="Organizador personal privado para judo, entrenamientos, videojuegos y notas.">
+  <title>Organizador personal · 2.0</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Inicio">
+        <span class="brand-mark">OP</span>
+        <span class="brand-copy"><strong>Organizador</strong><small>PERSONAL</small></span>
+      </a>
+      <div class="side-label">ESPACIOS</div>
+      <nav class="side-nav">
+        <button class="nav-link active" data-page="home"><span class="nav-icon" data-icon="home"></span><span>Inicio</span></button>
+        <button class="nav-link" data-page="judo"><span class="nav-icon" data-icon="book"></span><span>Biblioteca de judo</span></button>
+        <button class="nav-link" data-page="gym"><span class="nav-icon" data-icon="dumbbell"></span><span>Gimnasio</span></button>
+        <button class="nav-link" data-page="games"><span class="nav-icon" data-icon="gamepad"></span><span>Videojuegos</span></button>
+        <button class="nav-link" data-page="notes"><span class="nav-icon" data-icon="note"></span><span>Notas personales</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon" data-icon="shield"></span><div><strong>Tus datos son tuyos</strong><small>Guardados en este dispositivo.</small></div></div>
+        <button class="nav-link" data-page="settings"><span class="nav-icon" data-icon="settings"></span><span>Datos y ajustes</span></button>
+        <div class="version-label">VERSIÓN 2.0 · USO PERSONAL</div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="mobile-brand" data-page="home"><span class="brand-mark">OP</span><strong>Organizador</strong></button>
+        <div class="topbar-context" id="topbar-context">Tu espacio personal</div>
+        <button class="icon-button" data-page="settings" aria-label="Datos y ajustes" title="Datos y ajustes"><span data-icon="settings"></span></button>
+      </header>
+      <main id="app" class="main-content" tabindex="-1"></main>
+      <nav class="mobile-nav" aria-label="Navegación móvil">
+        <button class="mobile-nav-item active" data-page="home"><span data-icon="home"></span><small>Inicio</small></button>
+        <button class="mobile-nav-item" data-page="judo"><span data-icon="book"></span><small>Judo</small></button>
+        <button class="mobile-nav-item" data-page="gym"><span data-icon="dumbbell"></span><small>Gimnasio</small></button>
+        <button class="mobile-nav-item" data-page="games"><span data-icon="gamepad"></span><small>Juegos</small></button>
+        <button class="mobile-nav-item" data-page="notes"><span data-icon="note"></span><small>Notas</small></button>
+      </nav>
+    </div>
+  </div>
+
+  <dialog id="modal" class="modal">
+    <form id="modal-form" class="modal-card" method="dialog">
+      <div class="modal-head"><div><div class="eyebrow" id="modal-eyebrow">NUEVO ELEMENTO</div><h2 id="modal-title">Crear</h2></div><button type="button" class="icon-button" id="modal-close" aria-label="Cerrar"><span data-icon="close"></span></button></div>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" id="modal-cancel">Cancelar</button><button type="submit" class="btn btn-primary" id="modal-submit">Guardar</button></div>
+    </form>
+  </dialog>
+
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
