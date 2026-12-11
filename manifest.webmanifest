@@ -1,0 +1,17 @@
+{
+  "id": ".",
+  "name": "Organizador personal 2.0",
+  "short_name": "Organizador",
+  "description": "Biblioteca de judo, registro de gimnasio, videojuegos y notas personales.",
+  "lang": "es-ES",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f5f1",
+  "theme_color": "#18251f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
